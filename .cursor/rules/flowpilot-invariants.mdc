@@ -1,0 +1,14 @@
+---
+description: FlowPilot AI safety and architecture invariants
+alwaysApply: true
+---
+
+# FlowPilot invariants
+
+- LLM may only emit `WorkflowDefinition` JSON using registered node types. Never execute model-generated Python, SQL, or shell.
+- Execution happens only in the deterministic engine + registered adapters.
+- Never send access/refresh tokens or decrypted credentials to the frontend or logs.
+- Queries must filter by resource owner. No cross-user access.
+- Do not mark features complete with TODOs or fake successful API calls. Use mock adapters in tests/dev when live credentials are absent.
+- Follow `TASKS.md` phases. Do not skip failing tests.
+- Prefer small working slices over generating the whole app at once.
