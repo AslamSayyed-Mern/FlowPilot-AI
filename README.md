@@ -1,21 +1,40 @@
 # FlowPilot AI
 
-Natural-language workflow automation (Zapier / n8n class). The LLM proposes graphs; a deterministic engine executes **registered** nodes only.
+Natural-language-powered workflow automation SaaS platform built with **React + TypeScript + React Flow** on the frontend and **FastAPI + LangGraph + SQLAlchemy + Celery + PostgreSQL + Redis** on the backend.
 
-**Status:** Phase 1 planning. Application code is not started. Read the docs and approve before implementation.
-
-## Documents
-
-- [Product spec](docs/PROJECT_SPEC.md)
+## Architecture & Docs
+- [Project Specification](docs/PROJECT_SPEC.md)
 - [Architecture](docs/ARCHITECTURE.md)
-- [Database schema](docs/DATABASE_SCHEMA.md)
-- [Dependencies and risks](docs/DEPENDENCIES_AND_RISKS.md)
-- [Task board](TASKS.md)
+- [Database Schema](docs/DATABASE_SCHEMA.md)
+- [Dependencies & Risks](docs/DEPENDENCIES_AND_RISKS.md)
+- [Development Tasks](TASKS.md)
 
-## Intended stack
+## Quick Start (Docker Compose)
+```bash
+cp .env.example .env
+docker compose up --build
+```
+- Frontend: http://localhost:5173
+- Backend API Docs: http://localhost:8000/api/docs
 
-React + TypeScript + Vite (frontend) · FastAPI + PostgreSQL + Redis + Celery (backend) · LangGraph + Gemini (planning only)
+## Local Development (Without Docker)
+### Backend
+```bash
+cd backend
+python -m venv .venv
+.venv/Scripts/activate   # Windows
+pip install -r requirements.txt aiosqlite
+uvicorn app.main:app --reload
+```
+Run backend tests:
+```bash
+cd backend
+pytest
+```
 
-## Local development
-
-Phase 2 will add `docker compose up` and `.env.example`. Do not expect a running app yet.
+### Frontend
+```bash
+cd frontend
+npm install
+npm run dev
+```
